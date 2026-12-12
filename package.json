@@ -4,9 +4,9 @@
   "description": "Playwright smoke tests for Practice Software Testing - Toolshop",
   "private": true,
   "scripts": {
-    "test": "npx playwright test",
-    "test:ui": "npx playwright test tests/ui.spec.js",
-    "test:headed": "npx playwright test --headed"
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1"
