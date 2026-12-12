@@ -34,18 +34,16 @@ The goal of this plan is to check the main user flows of a customer: find a prod
 
 ## 3. Test types
 
-| Type | How | Status |
-|---|---|---|
-| Smoke | Short manual run of key flows before each test run (search, product page, login, add to cart) | Active |
-| Functional | Checklist + detailed test cases for each area in scope | Active |
-| Negative | Invalid login, empty required fields, invalid email format, quantity 0 | Active |
-| Boundary values / equivalence partitioning | Price slider limits, quantity field, password length | Active |
-| Exploratory | Free sessions on the buggy version to find defects, results in `docs/BUG_REPORTS.md` | Active (as of 2026-10-20) |
-| API | Postman collection, status codes and response body checks, see `postman/` | Active (verified 2026-10-21) |
-| Database | SQL queries for data validation logic (see section 4), see `sql/` | Active (verified 2026-10-21) |
-| Regression (automated) | Playwright smoke suite in CI | In progress (CI planned for Day 7) |
-
-A status changes to Active when the related file is added to the repository.
+| Type | How |
+|---|---|
+| Smoke | Short run of key flows before each test run (search, product page, login, add to cart) |
+| Functional | Checklist + detailed test cases for each area in scope |
+| Negative | Invalid login, empty required fields, invalid email format, quantity 0 |
+| Boundary values / equivalence partitioning | Price slider limits, quantity field, password length |
+| Exploratory | Time-boxed sessions on the buggy version, results in `docs/BUG_REPORTS.md` |
+| API | Postman collection, status codes and response body checks, see `postman/` |
+| Database | SQL queries for data validation logic (see section 4), see `sql/` |
+| Regression (automated) | Playwright smoke tests, run in GitHub Actions on every push |
 
 ## 4. Database checks - limitation
 
@@ -111,14 +109,15 @@ Each bug report contains: ID, title, environment, severity, priority, steps to r
 
 ## 9. Tools
 
-| Tool | Purpose | Status |
-|---|---|---|
-| Chrome DevTools | Network requests, console errors, local storage | Active |
-| Git / GitHub (Markdown) | Version control, test documentation | Active |
-| Postman | Manual API testing, collection with basic tests | Active (verified 2026-10-21) |
-| SQL / SQLite | Data validation queries on a local copy built from API data | Active (verified 2026-10-21) |
-| Playwright (JavaScript) | UI smoke automation | In progress |
-| GitHub Actions | Run Playwright tests on every push | Planned (Day 7) |
+| Tool | Purpose |
+|---|---|
+| Chrome DevTools | Network requests, console errors, local storage |
+| Git / GitHub (Markdown) | Version control, test documentation |
+| Postman / newman | Manual API testing, collection with basic tests |
+| SQL / SQLite | Data validation queries on a local copy built from API data |
+| Playwright (JavaScript) | UI smoke automation |
+| GitHub Actions | Run Playwright tests on every push |
+| Jira | Bug tracking (KAN-4 to KAN-7) |
 
 ## 10. Risks
 
