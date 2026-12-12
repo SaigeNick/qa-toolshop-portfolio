@@ -1,6 +1,9 @@
-# QA Portfolio - Practice Software Testing (Toolshop)
+# QA Portfolio - Toolshop (Practice Software Testing)
 
-Manual and automated testing of the demo e-commerce app **Toolshop** by Testsmith (v2.5, built 2026-10-11 as shown in the site footer, last verified on 2026-10-21).
+![Playwright tests](https://github.com/SaigeNick/qa-toolshop-portfolio/actions/workflows/playwright.yml/badge.svg)
+
+Manual, API and basic automated testing of **Toolshop**, a demo e-commerce app by Testsmith.
+Main testing was done in October 2026 on v2.5 (build 2026-10-11).
 
 | Environment | URL |
 |---|---|
@@ -8,41 +11,30 @@ Manual and automated testing of the demo e-commerce app **Toolshop** by Testsmit
 | Buggy version (bug hunting) | https://with-bugs.practicesoftwaretesting.com |
 | REST API | https://api.practicesoftwaretesting.com |
 
-## What is inside
+## Results in short
 
-| Folder / file | Content | Status |
-|---|---|---|
-| `docs/TEST_PLAN.md` | Test strategy: scope, risks, environments, entry/exit criteria, tools | Done |
-| `docs/CHECKLIST_AND_TESTCASES.md` | 25-item risk-based checklist with execution results + 5 detailed test cases (BVA, EP, state transition) | Active |
-| `docs/BUG_REPORTS.md` | 4 bug reports: 2 from the stable site (found by the checklist), 2 from the buggy version (exploratory), with screenshots and DevTools notes, linked to Jira (KAN-4 to KAN-7) | Active (as of 2026-10-20) |
-| `postman/` | Postman collection for the public API: 11 requests, positive and negative checks, variable chaining | Active (verified 2026-10-21) |
-| `sql/` | Schema + seed built from API responses and 8 SQL validation queries | Active (verified 2026-10-21) |
-| `tests/`, `pages/` | Playwright (JavaScript) smoke tests: 4 UI tests (catalog, search CHK-16, add to cart CHK-08, login error) + 1 `test.fixme` for known bug BUG-01, `LoginPage` and `ProductPage` page objects | In progress (CI planned for Day 7) |
+- 25-item risk-based checklist: 23 pass, 2 fail
+- 5 detailed test cases (boundary values, equivalence partitioning, checkout flow)
+- 4 bugs reported and tracked in Jira (KAN-4 to KAN-7)
+- Most interesting one, BUG-01: the cart limit of 99 per product can be bypassed by adding the same product twice. I reproduced it in the UI, then in Postman and in SQL, and it is covered by a `test.fixme` in Playwright
+- Postman collection: 11 requests, 29 assertions
+- Playwright: 4 smoke tests + 1 known-bug test, run on every push with GitHub Actions
 
-## Test types
+## Repository structure
 
-| Type | Status |
+| Path | Content |
 |---|---|
-| Smoke, Functional, Negative | Active |
-| Boundary values / equivalence partitioning | Active |
-| Exploratory | Active (as of 2026-10-20) |
-| API, Database (SQL) | Active (verified 2026-10-21) |
-| Regression (Playwright in CI) | In progress (CI planned for Day 7) |
+| `docs/TEST_PLAN.md` | Scope, risks, environments, entry/exit criteria |
+| `docs/CHECKLIST_AND_TESTCASES.md` | Checklist with results and 5 test cases |
+| `docs/BUG_REPORTS.md` | 4 bug reports with screenshots and DevTools notes |
+| `postman/` | Postman collection for the public API |
+| `sql/` | SQLite snapshot built from API data and 8 validation queries |
+| `tests/`, `pages/` | Playwright tests (JavaScript) and 2 page objects |
+| `.github/workflows/` | CI job for the Playwright tests |
 
-## Tools
+## How to run
 
-| Tool | Status |
-|---|---|
-| Chrome DevTools (Network, Console, Application) | Active |
-| Git / GitHub | Active |
-| Postman | Active (verified 2026-10-21) |
-| SQL / SQLite | Active (verified 2026-10-21) |
-| Playwright (`@playwright/test`, JavaScript) | In progress |
-| GitHub Actions | Planned (Day 7) |
-
-## How to run the UI tests
-
-Needs Node.js. From the repository root:
+UI tests (needs Node.js 18+):
 
 ```
 npm install
@@ -50,17 +42,19 @@ npx playwright install chromium
 npm test
 ```
 
-Expected result: 4 passed, 1 skipped. The skipped test is `test.fixme` for BUG-01 (cart limit of 99 can be bypassed). It fails with "Received: 198" while the bug exists, remove `.fixme` after the fix to use it as a regression check.
+Expected result: 4 passed, 1 skipped. The skipped one is the `test.fixme` for BUG-01.
+While the bug exists it fails with "Received: 198". After a fix, remove `.fixme` and it becomes a regression test.
 
-## Note about SQL
+API collection: import `postman/Toolshop_API.postman_collection.json` into Postman and run it in order, or see `postman/README.md` for newman.
 
-This is a public live demo without direct database access.
-SQL queries are written against a reconstructed relational schema inferred from the public API JSON responses.
-All queries in `sql/test_queries.sql` were executed against a local SQLite copy built from API responses (`sql/schema_and_seed.sql`, data from 2026-10-21) with zero errors.
-Only `.sql` files are in the repo, the `.db` file is created locally when needed.
-The real production database is not used.
+SQL checks: see `sql/README.md`.
 
-## About
+## Notes
 
-I focus on manual and API testing. Playwright is used to automate the core smoke scenarios (in progress).
-The repository grows step by step, the plan is in `docs/TEST_PLAN.md`.
+- The demo is public and shared, so other people change carts, accounts and brands. Tests avoid fixed ids for this reason.
+- There is no access to the real database. The SQL part runs on a local copy rebuilt from API responses, details in `docs/TEST_PLAN.md` (section 4).
+- Re-checked on 2026-12-12 (build 2026-11-26): BUG-01 and BUG-02 are still reproducible.
+
+## Tools
+
+Chrome DevTools, Postman / newman, SQLite, Playwright, GitHub Actions, Jira.
