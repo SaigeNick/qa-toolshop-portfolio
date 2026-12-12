@@ -11,7 +11,8 @@ All 4 bugs are also tracked in Jira (project Toolshop, KAN-4 to KAN-7). Board: [
 | BUG-03 | KAN-6 | All sort options send the opposite sort direction ("Price (High - Low)" shows cheapest first) | Buggy | Medium | P3 - Low | CHK-22, CHK-23 |
 | BUG-04 | KAN-7 | Cart line total shows "$00.00" for every product, cart total is correct | Buggy | Medium | P2 - Medium | CHK-10 |
 
-BUG-01 and BUG-02 were found on the stable site during the Day 2 checklist run and re-checked on 2026-10-20.
+BUG-01 and BUG-02 were found on the stable site during the checklist run on 2026-10-19 and re-checked on 2026-10-20.
+Both were re-checked again on 2026-12-12 (build 2026-11-26) and are still reproducible.
 BUG-03 and BUG-04 were found during an exploratory session on the buggy site on 2026-10-20 (charter: "explore catalog sorting and cart calculation with DevTools open").
 
 ---
